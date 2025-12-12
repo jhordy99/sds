@@ -47,7 +47,7 @@ const compileFigmaConfigs = async () => {
 
     // set publish script for this output
     await execSync(
-      `npm pkg set scripts.publish:${outputName}='npx figma connect publish -c ${BUILD_FOLDER}/figma.${outputName}.config.json'`
+      `npm pkg set scripts.publish:${outputName}="npx figma connect publish -c ${BUILD_FOLDER}/figma.${outputName}.config.json"`
     );
 
     publishCommands.push(`publish:${outputName}`);
@@ -56,7 +56,7 @@ const compileFigmaConfigs = async () => {
   console.log(`Created ${publishCommands.length} config files...`);
 
   await execSync(
-    `npm pkg set scripts.publish='npm-run-all --parallel ${publishCommands.map((command) => command).join(' ')}'`
+    `npm pkg set scripts.publish="npm-run-all --parallel ${publishCommands.map((command) => command).join(' ')}"`
   );
 
   console.log('Updated package.json scripts...');

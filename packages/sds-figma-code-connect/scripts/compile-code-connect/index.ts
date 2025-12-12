@@ -29,10 +29,11 @@ const compileCodeConnects = async () => {
   // go through each prop file, and pull out prop definitions
   for (let index = 0; index < propFiles.length; index += 1) {
     const filepath = propFiles[index];
-    const propFileContent = await fs.readFile(
-      path.resolve(PROPS_PATH, filepath),
-      { encoding: 'utf-8' }
-    );
+    // Read file and normalize line endings to LF to make regex parsing OS-agnostic
+    const raw = await fs.readFile(path.resolve(PROPS_PATH, filepath), {
+      encoding: 'utf-8',
+    });
+    const propFileContent = raw.replace(/\r\n/g, '\n');
 
     let match = propNameRegex.exec(propFileContent);
     const matches = [];
