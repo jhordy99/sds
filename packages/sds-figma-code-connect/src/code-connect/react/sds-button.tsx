@@ -14,8 +14,8 @@ import {
 
 figma.connect(SdsButton, '<FIGMA_BUTTONS_BUTTON>', {
   props: BUTTON_PROPS,
-  example: ({ label, iconEnd, iconStart, ...props }) => (
-    <SdsButton onClick={() => {}} {...props}>
+  example: ({ label, iconEnd, iconStart,size,  ...props }) => (
+    <SdsButton onClick={() => {}} size={size} {...props}>
       {iconStart}
       {label}
       {iconEnd}

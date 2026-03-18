@@ -11,6 +11,7 @@ import {
   SdsSlider,
   SdsText,
   SdsButtonGroup,
+  SdsCheckboxField,
 } from 'sds-react-components';
 import './App.css';
 import { useState } from 'react';
@@ -26,18 +27,14 @@ function App() {
 
   return (
     <main className="main">
-      <label>
-        <input
-          type="checkbox"
-          checked={disabled}
-          onChange={toggleDisabled}
-        />
-        Disable form
-      </label>
-      <hr />
+      <SdsCheckboxField
+        selected={disabled}
+        label="Disable form"
+        onChange={toggleDisabled}
+      />
       <SdsForm>
         <SdsFieldset disabled={disabled}>
-          <SdsLegend>Shipping details</SdsLegend>
+          <SdsLegend>Shipping Details</SdsLegend>
           <SdsText>
             Without this your odds of getting your order are low.
           </SdsText>
@@ -46,13 +43,13 @@ function App() {
             <SdsInputField
               required={true}
               defaultValue="123 Example Ln."
-              label="Street address"
-              description="Hello there"
+              label="Delivery Address"
+              description="Used to simulate delivery destination"
               disabled={disabled}
             />
             <SdsSelectField
               label="Country"
-              description="I am a select description"
+              description="Affects available shipping options"
               disabled={disabled}
             >
               <SdsSelectItem id="ca">Canada</SdsSelectItem>
@@ -63,27 +60,26 @@ function App() {
             </SdsSelectField>
             <SdsSlider
               name="range"
-              label="Slide here"
-              description="I am a slider description"
+              label="Delivery Speed"
+              description="Description"
               defaultValue="40"
               showOutput
               disabled={disabled}
             />
           </SdsFieldGroup>
 
-          <SdsButtonGroup align="end">
-            <SdsButtonDanger disabled={disabled} type="reset">
-              Clear
-            </SdsButtonDanger>
-            <SdsButton
-              disabled={disabled}
-              type="submit"
-              onClick={handleSubmit}
-            >
-              Submit
-            </SdsButton>
-          </SdsButtonGroup>
+          <SdsButton variant="neutral" size="small" type="reset" disabled={disabled}>
+            Clear all
+          </SdsButton>
         </SdsFieldset>
+        <SdsButtonGroup align="justify">
+          <SdsButton variant="subtle" disabled={false} type="button">
+            Cancel
+          </SdsButton>
+          <SdsButton disabled={disabled} type="submit" onClick={handleSubmit}>
+            Confirm
+          </SdsButton>
+        </SdsButtonGroup>
       </SdsForm>
     </main>
   );
